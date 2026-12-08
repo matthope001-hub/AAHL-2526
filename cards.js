@@ -47,8 +47,9 @@ function cardSeasonPts_(s, type, player) {
       + (s.losses || 0) * cardCfg_('lossPtsG', 1) + (s.shutouts || 0) * cardCfg_('shutoutPtsG', 2)
       + (s.saves || 0) * cardCfg_('savePtsG', 0.02);
   }
-  return (s.goals || 0) * cardCfg_('goalPtsF', 1) + (s.assists || 0) * cardCfg_('assistPtsF', 1)
-    + (s.sog || 0) * cardCfg_('sogPtsF', 0.11) + (s.hatTricks || 0) * cardCfg_('hatTrickBonus', 3)
+  const sfx = type === 'D' ? 'D' : 'F';
+  return (s.goals || 0) * cardCfg_('goalPts' + sfx, 1) + (s.assists || 0) * cardCfg_('assistPts' + sfx, 1)
+    + (s.sog || 0) * cardCfg_('sogPts' + sfx, 0.11) + (s.hatTricks || 0) * cardCfg_('hatTrickBonus', 3)
     + (type === 'D' ? (s.pim || 0) * cardCfg_('pimPtsD', 0.25) : 0);
 }
 

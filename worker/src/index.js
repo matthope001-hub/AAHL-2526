@@ -776,7 +776,8 @@ async function boxScoreStats(gameId) {
       out.push({
         playerId: String(p.playerId), goals: 0, assists: 0, sog: 0, pim: 0, isGoalie: true,
         decision: p.decision || null,
-        shutout: played && playedCount === 1 && (p.goalsAgainst || 0) === 0,
+        // No shutout for a shootout loss (decision 'O' with 0 GA), same as the NHL.
+        shutout: played && playedCount === 1 && (p.goalsAgainst || 0) === 0 && p.decision !== 'O',
         saves: p.saves || 0, played: played
       });
     });
